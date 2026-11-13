@@ -10,6 +10,7 @@ package {
 aidl_interface {
     name: "android.hardware.security.rkp",
     vendor_available: true,
+    recovery_available: true,
     srcs: [
         // This HAL was originally part of keymint.
         "android/hardware/security/keymint/*.aidl",
