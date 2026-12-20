@@ -73,7 +73,6 @@ cc_library_shared {
 cc_binary {
     name: "android.hardware.health@2.1-service",
     vendor: true,
-    recovery_available: true,
     defaults: ["android.hardware.health@2.1-impl-defaults"],
     init_rc: ["android.hardware.health@2.1-service.rc"],
 
@@ -88,4 +87,28 @@ cc_binary {
     overrides: [
         "healthd",
     ],
+}
+
+cc_binary {
+    name: "android.hardware.health@2.1-service.recovery",
+    stem: "android.hardware.health@2.1-service",
+    defaults: ["android.hardware.health@2.1-impl-defaults"],
+    recovery: true,
+    required:  ["android.hardware.health@2.1-service.recovery.rc"],
+
+    srcs: [
+        "service.cpp",
+    ],
+
+    overrides: [
+        "healthd",
+    ],
+}
+
+prebuilt_etc {
+    name: "android.hardware.health@2.1-service.recovery.rc",
+    src: "android.hardware.health@2.1-service.recovery.rc",
+    filename: "android.hardware.health@2.1-service.recovery.rc",
+    sub_dir: "init",
+    recovery: true,
 }
