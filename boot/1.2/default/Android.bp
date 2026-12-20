@@ -58,3 +58,30 @@ cc_binary {
     ],
 
 }
+
+cc_binary {
+    name: "android.hardware.boot@1.2-service.recovery",
+    stem: "android.hardware.boot@1.2-service",
+    defaults: ["hidl_defaults"],
+    recovery: true,
+    required: ["android.hardware.boot@1.2-service.recovery.rc"],
+    srcs: ["service.cpp"],
+
+    shared_libs: [
+        "liblog",
+        "libhardware",
+        "libhidlbase",
+        "libutils",
+        "android.hardware.boot@1.0",
+        "android.hardware.boot@1.1",
+        "android.hardware.boot@1.2",
+    ],
+}
+
+prebuilt_etc {
+    name: "android.hardware.boot@1.2-service.recovery.rc",
+    src: "android.hardware.boot@1.2-service.recovery.rc",
+    filename: "android.hardware.boot@1.2-service.rc",
+    sub_dir: "init",
+    recovery: true,
+}
