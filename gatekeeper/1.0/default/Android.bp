@@ -43,3 +43,29 @@ cc_binary {
     ],
 
 }
+
+cc_binary {
+    name: "android.hardware.gatekeeper@1.0-service.recovery",
+    stem: "android.hardware.gatekeeper@1.0-service",
+    defaults: ["hidl_defaults"],
+    recovery: true,
+    required: ["android.hardware.gatekeeper@1.0-service.recovery.rc"],
+
+    srcs: ["service.cpp"],
+
+    shared_libs: [
+        "android.hardware.gatekeeper@1.0",
+        "libhardware",
+        "libhidlbase",
+        "libutils",
+        "liblog",
+    ],
+}
+
+prebuilt_etc {
+    name: "android.hardware.gatekeeper@1.0-service.recovery.rc",
+    src: "android.hardware.gatekeeper@1.0-service.recovery.rc",
+    filename: "android.hardware.gatekeeper@1.0-service.rc",
+    sub_dir: "init",
+    recovery: true,
+}
