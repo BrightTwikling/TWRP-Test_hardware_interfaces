@@ -23,7 +23,6 @@ package {
 
 cc_defaults {
     name: "android.hardware.health@2.1-impl-defaults",
-    relative_install_path: "hw",
 
     shared_libs: [
         "libbase",
@@ -52,7 +51,7 @@ cc_defaults {
 cc_library_shared {
     name: "android.hardware.health@2.1-impl",
     stem: "android.hardware.health@2.0-impl-2.1",
-
+    relative_install_path: "hw",
     // Only vendor and recovery variants are allowed, not core.
     vendor: true,
     recovery_available: true,
@@ -92,9 +91,9 @@ cc_binary {
 cc_binary {
     name: "android.hardware.health@2.1-service.recovery",
     stem: "android.hardware.health@2.1-service",
-    defaults: ["android.hardware.health@2.1-impl-defaults"],
     recovery: true,
-    required:  ["android.hardware.health@2.1-service.recovery.rc"],
+    defaults: ["android.hardware.health@2.1-impl-defaults"],
+    required: ["android.hardware.health@2.1-service.recovery.rc"],
 
     srcs: [
         "service.cpp",
@@ -108,7 +107,7 @@ cc_binary {
 prebuilt_etc {
     name: "android.hardware.health@2.1-service.recovery.rc",
     src: "android.hardware.health@2.1-service.recovery.rc",
-    filename: "android.hardware.health@2.1-service.recovery.rc",
+    filename: "android.hardware.health@2.1-service.rc",
     sub_dir: "init",
     recovery: true,
 }
