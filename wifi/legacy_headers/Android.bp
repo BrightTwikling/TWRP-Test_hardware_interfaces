@@ -15,6 +15,7 @@
 cc_library_headers {
     name: "wifi_legacy_headers",
     vendor_available: true,
+    recovery_available: true,
     export_include_dirs: ["include"],
 
     header_libs: ["libcutils_headers"],
